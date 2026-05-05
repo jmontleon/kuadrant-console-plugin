@@ -3,10 +3,9 @@ import Helmet from 'react-helmet';
 import {
   Button,
   Modal,
-  ModalBox,
-  ModalBoxHeader,
-  ModalBoxBody,
-  ModalBoxFooter,
+  ModalHeader,
+  ModalBody,
+  ModalFooter,
   ButtonVariant,
 } from '@patternfly/react-core';
 import { useTranslation } from 'react-i18next';
@@ -74,21 +73,19 @@ const KuadrantAuthPolicyCreatePage: React.FC = () => {
       <ResourceYAMLEditor initialResource={yamlResource} header="Create AuthPolicy" create={true} />
 
       <Modal isOpen={isErrorModalOpen} onClose={() => setIsErrorModalOpen(false)} variant="medium">
-        <ModalBox aria-labelledby="error-modal-title" aria-describedby="error-modal-description">
-          <ModalBoxHeader>{t('Error creating AuthPolicy')}</ModalBoxHeader>
-          <ModalBoxBody id="error-modal-description">
-            <b>{errorModalMsg}</b>
-          </ModalBoxBody>
-          <ModalBoxFooter>
-            <Button
-              key="ok"
-              variant={ButtonVariant.link}
-              onClick={() => setIsErrorModalOpen(false)}
-            >
-              OK
-            </Button>
-          </ModalBoxFooter>
-        </ModalBox>
+        <ModalHeader title={t('Error creating AuthPolicy')} />
+        <ModalBody>
+          <b>{errorModalMsg}</b>
+        </ModalBody>
+        <ModalFooter>
+          <Button
+            key="ok"
+            variant={ButtonVariant.link}
+            onClick={() => setIsErrorModalOpen(false)}
+          >
+            OK
+          </Button>
+        </ModalFooter>
       </Modal>
     </>
   );

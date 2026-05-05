@@ -293,7 +293,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
           {create ? t('Create DNS Policy') : t('Edit DNS Policy')}
         </title>
       </Helmet>
-      <PageSection variant="light" className="pf-m-no-padding">
+      <PageSection variant="secondary" className="pf-m-no-padding">
         <div className="co-m-nav-title">
           <Title headingLevel="h1">{create ? t('Create DNS Policy') : t('Edit DNS Policy')}</Title>
           <p className="help-block co-m-pane__heading-help-text">
@@ -329,7 +329,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
         </FormGroup>
       </PageSection>
       {createView === 'form' ? (
-        <PageSection variant="light">
+        <PageSection variant="secondary">
           <Form className="co-m-pane__form">
             <FormGroup label={t('Policy Name')} isRequired fieldId="policy-name">
               <TextInput
@@ -373,7 +373,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
               toggleText={t('LoadBalancing')}
               className="pf-u-mb-0"
               isExpanded={loadBalancingExpanded}
-              onToggle={() => setLoadBalancingExpanded(!loadBalancingExpanded)}
+              onToggle={(_event, isExpanded) => setLoadBalancingExpanded(isExpanded)}
             >
               <LoadBalancingField
                 loadBalancing={loadBalancing}
@@ -385,7 +385,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
               toggleText={t('Health Check')}
               className="pf-u-mt-0"
               isExpanded={healthExpanded}
-              onToggle={() => setHealthExpanded(!healthExpanded)}
+              onToggle={(_event, isExpanded) => setHealthExpanded(isExpanded)}
             >
               <HealthCheckField healthCheck={healthCheck} onChange={setHealthCheck} />
             </ExpandableSection>

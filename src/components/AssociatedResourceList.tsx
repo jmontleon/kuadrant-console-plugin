@@ -4,9 +4,7 @@ import {
   Alert,
   AlertGroup,
   EmptyState,
-  EmptyStateIcon,
   EmptyStateBody,
-  Title,
 } from '@patternfly/react-core';
 import {
   K8sResourceKind,
@@ -160,11 +158,7 @@ const AssociatedResourceList: React.FC<AssociatedResourceListProps> = ({ resourc
         </AlertGroup>
       )}
       {allAssociatedResources.length === 0 && allLoaded ? (
-        <EmptyState>
-          <EmptyStateIcon icon={SearchIcon} />
-          <Title headingLevel="h4" size="lg">
-            {t('No associated resources found')}
-          </Title>
+        <EmptyState icon={SearchIcon} titleText={t('No associated resources found')} headingLevel="h4">
           <EmptyStateBody>{t('No associated policies found')}</EmptyStateBody>
         </EmptyState>
       ) : (

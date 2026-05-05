@@ -4,10 +4,9 @@ import {
   Button,
   ButtonVariant,
   Modal,
-  ModalBox,
-  ModalBoxHeader,
-  ModalBoxBody,
-  ModalBoxFooter,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 
 import { useTranslation } from 'react-i18next';
@@ -67,21 +66,19 @@ const KuadrantRateLimitPolicyCreatePage: React.FC = () => {
         create
       />
       <Modal isOpen={isErrorModalOpen} onClose={() => setIsErrorModalOpen(false)} variant="medium">
-        <ModalBox aria-labelledby="error-modal-title" aria-describedby="error-modal-description">
-          <ModalBoxHeader>{t('Error creating Rate Limit Policy')}</ModalBoxHeader>
-          <ModalBoxBody id="error-modal-description">
-            <b>{errorModalMsg}</b>
-          </ModalBoxBody>
-          <ModalBoxFooter>
-            <Button
-              key="ok"
-              variant={ButtonVariant.link}
-              onClick={() => setIsErrorModalOpen(false)}
-            >
-              OK
-            </Button>
-          </ModalBoxFooter>
-        </ModalBox>
+        <ModalHeader title={t('Error creating Rate Limit Policy')} labelId="error-modal-title" descriptorId="error-modal-description" />
+        <ModalBody id="error-modal-description">
+          <b>{errorModalMsg}</b>
+        </ModalBody>
+        <ModalFooter>
+          <Button
+            key="ok"
+            variant={ButtonVariant.link}
+            onClick={() => setIsErrorModalOpen(false)}
+          >
+            OK
+          </Button>
+        </ModalFooter>
       </Modal>
     </>
   );
