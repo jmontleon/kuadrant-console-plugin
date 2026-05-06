@@ -13,7 +13,7 @@ import {
   CardHeader,
   Flex,
   FlexItem,
-  Text,
+  Content,
   ContentVariants,
   Stack,
   StackItem,
@@ -26,7 +26,7 @@ import {
   Button,
   Bullseye,
   EmptyState,
-  EmptyStateIcon,
+
   EmptyStateBody,
   Label,
   Popover,
@@ -417,9 +417,9 @@ const KuadrantOverviewPage: React.FC = () => {
         headerContent={`Error Code`}
         bodyContent={
           <>
-            <Text component={ContentVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Displays the distribution of error codes for request failures.')}
-            </Text>
+            </Content>
             <div className="popover-codes">
               {distribution.map(([code, dist]) => {
                 lastCode = code;
@@ -566,24 +566,24 @@ const KuadrantOverviewPage: React.FC = () => {
                         <Title headingLevel="h4" className="kuadrant-dashboard-learning">
                           <GlobeIcon /> {t('Learning Resources')}
                         </Title>
-                        <Text component={ContentVariants.small}>
+                        <Content component={ContentVariants.small}>
                           {t(
                             'Learn how to create, import and use Kuadrant policies on OpenShift with step-by-step instructions and tasks.',
                           )}
-                        </Text>
+                        </Content>
                         <Stack hasGutter className="pf-u-mt-sm">
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={EXTERNAL_LINKS.documentation}
                               className="kuadrant-dashboard-resource-link"
                               target="_blank"
                             >
                               {t('View Documentation')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={EXTERNAL_LINKS.secureConnectProtect}
                               className="kuadrant-dashboard-resource-link"
@@ -591,7 +591,7 @@ const KuadrantOverviewPage: React.FC = () => {
                             >
                               {t('Configuring and deploying Gateway policies with Kuadrant')}{' '}
                               <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                         </Stack>
                       </FlexItem>
@@ -600,21 +600,21 @@ const KuadrantOverviewPage: React.FC = () => {
                         <Title headingLevel="h4" className="kuadrant-dashboard-feature-highlights">
                           <OptimizeIcon /> {t('Feature Highlights')}
                         </Title>
-                        <Text component={ContentVariants.small}>
+                        <Content component={ContentVariants.small}>
                           {t(
                             'Read about the latest information and key features in the Kuadrant highlights.',
                           )}
-                        </Text>
+                        </Content>
                         <Stack hasGutter className="pf-u-mt-md">
                           <StackItem>
-                            <Text
+                            <Content
                               target="_blank"
                               component="a"
                               href={EXTERNAL_LINKS.releaseNotes}
                               className="kuadrant-dashboard-resource-link"
                             >
                               {t('Kuadrant')} {t('Release Notes')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                         </Stack>
                       </FlexItem>
@@ -623,30 +623,30 @@ const KuadrantOverviewPage: React.FC = () => {
                         <Title headingLevel="h4" className="kuadrant-dashboard-enhance">
                           <ReplicatorIcon /> {t('Enhance Your Work')}
                         </Title>
-                        <Text component={ContentVariants.small}>
+                        <Content component={ContentVariants.small}>
                           {t(
                             'Ease operational complexity with API management and App Connectivity by using additional Operators and tools.',
                           )}
-                        </Text>
+                        </Content>
                         <Stack hasGutter className="pf-u-mt-md">
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={INTERNAL_LINKS.observabilitySetup}
                               className="kuadrant-dashboard-resource-link"
                               target="_blank"
                             >
                               Observability for {t('Kuadrant')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={INTERNAL_LINKS.certManagerOperator(activeNamespace)}
                               className="kuadrant-dashboard-resource-link"
                             >
                               {t('cert-manager Operator')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                         </Stack>
                       </FlexItem>
@@ -775,15 +775,14 @@ const KuadrantOverviewPage: React.FC = () => {
                     </CardTitle>
                     <CardBody className="pf-u-p-10">
                       <Bullseye>
-                        <EmptyState>
-                          <EmptyStateIcon icon={LockIcon} />
+                        <EmptyState icon={LockIcon}>
                           <Title headingLevel="h4" size="lg">
                             {t('Access Denied')}
                           </Title>
                           <EmptyStateBody>
-                            <Text component="p">
+                            <Content component="p">
                               {t('You do not have permission to view Gateways')}
-                            </Text>
+                            </Content>
                           </EmptyStateBody>
                         </EmptyState>
                       </Bullseye>
@@ -802,15 +801,14 @@ const KuadrantOverviewPage: React.FC = () => {
                     </CardTitle>
                     <CardBody className="pf-u-p-10">
                       <Bullseye>
-                        <EmptyState>
-                          <EmptyStateIcon icon={LockIcon} />
+                        <EmptyState icon={LockIcon}>
                           <Title headingLevel="h4" size="lg">
                             {t('Access Denied')}
                           </Title>
                           <EmptyStateBody>
-                            <Text component="p">
+                            <Content component="p">
                               {t('You do not have permission to view Policies')}
-                            </Text>
+                            </Content>
                           </EmptyStateBody>
                         </EmptyState>
                       </Bullseye>
@@ -838,7 +836,7 @@ const KuadrantOverviewPage: React.FC = () => {
                           </MenuToggle>
                         )}
                       >
-                        <DropdownList class="kuadrant-overview-create-list pf-u-p-0">
+                        <DropdownList className="kuadrant-overview-create-list pf-u-p-0">
                           {policies.map((policy) => {
                             const canCreate = resourceRBAC[policy]?.create;
                             return canCreate ? (
@@ -916,15 +914,14 @@ const KuadrantOverviewPage: React.FC = () => {
                     </CardTitle>
                     <CardBody className="pf-u-p-10">
                       <Bullseye>
-                        <EmptyState>
-                          <EmptyStateIcon icon={LockIcon} />
+                        <EmptyState icon={LockIcon}>
                           <Title headingLevel="h4" size="lg">
                             {t('Access Denied')}
                           </Title>
                           <EmptyStateBody>
-                            <Text component="p">
+                            <Content component="p">
                               {t('You do not have permission to view HTTPRoutes')}
-                            </Text>
+                            </Content>
                           </EmptyStateBody>
                         </EmptyState>
                       </Bullseye>
