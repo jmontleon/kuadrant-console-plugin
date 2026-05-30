@@ -111,7 +111,10 @@ export const AllPoliciesListPage: React.FC<{
 
   const onToggleClick = () => setIsOpen(!isOpen);
 
-  const onMenuSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, policyType: string | number | undefined) => {
+  const onMenuSelect = (
+    _event: React.MouseEvent<Element, MouseEvent> | undefined,
+    policyType: string | number | undefined,
+  ) => {
     if (policyType == null) return;
     const resource = resourceGVKMapping[String(policyType)];
     const resolvedNamespace = activeNamespace === '#ALL_NS#' ? 'default' : activeNamespace;
@@ -138,7 +141,9 @@ export const AllPoliciesListPage: React.FC<{
     ) : (
       <DropdownItem value={policy} key={policy} isAriaDisabled>
         <Tooltip
-          content={t('You do not have permission to create a {{policyType}}', { policyType: policy })}
+          content={t('You do not have permission to create a {{policyType}}', {
+            policyType: policy,
+          })}
         >
           <span>{t(policy)}</span>
         </Tooltip>

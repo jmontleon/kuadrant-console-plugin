@@ -267,11 +267,7 @@ const APIProductPoliciesTab: React.FC = () => {
         </>
       )}
       {discoveredPolicies.length === 0 && allPoliciesLoaded ? (
-        <EmptyState
-          headingLevel="h4"
-          titleText={t('No policies found')}
-          icon={SearchIcon}
-        >
+        <EmptyState headingLevel="h4" titleText={t('No policies found')} icon={SearchIcon}>
           <EmptyStateBody>
             {policyWatchErrors.length > 0
               ? t('Some policy types could not be loaded. Check the errors above for details.')

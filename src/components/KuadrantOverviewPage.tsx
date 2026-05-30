@@ -19,6 +19,7 @@ import {
   Divider,
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   MenuToggle,
   Button,
@@ -474,7 +475,10 @@ const KuadrantOverviewPage: React.FC = () => {
     }
   };
 
-  const onMenuSelect = (_event: React.MouseEvent<Element, MouseEvent>, policyType: DropdownItemProps['value']) => {
+  const onMenuSelect = (
+    _event: React.MouseEvent<Element, MouseEvent>,
+    policyType: DropdownItemProps['value'],
+  ) => {
     if (!policyType) return;
     const resolvedNamespace = watchNamespace === '#ALL_NS#' ? 'default' : watchNamespace;
     const resource = resourceGVKMapping[policyType as string];
@@ -1004,11 +1008,7 @@ const KuadrantOverviewPage: React.FC = () => {
                   </CardTitle>
                   <CardBody className="pf-u-p-10">
                     <Bullseye>
-                      <EmptyState
-                        titleText={t('Access Denied')}
-                        headingLevel="h4"
-                        icon={LockIcon}
-                      >
+                      <EmptyState titleText={t('Access Denied')} headingLevel="h4" icon={LockIcon}>
                         <EmptyStateBody>
                           <Content component="p">
                             {t('You do not have permission to view Gateways')}
@@ -1029,11 +1029,7 @@ const KuadrantOverviewPage: React.FC = () => {
                   </CardTitle>
                   <CardBody className="pf-u-p-10">
                     <Bullseye>
-                      <EmptyState
-                        titleText={t('Access Denied')}
-                        headingLevel="h4"
-                        icon={LockIcon}
-                      >
+                      <EmptyState titleText={t('Access Denied')} headingLevel="h4" icon={LockIcon}>
                         <EmptyStateBody>
                           <Content component="p">
                             {t('You do not have permission to view Policies')}
@@ -1077,9 +1073,14 @@ const KuadrantOverviewPage: React.FC = () => {
                               key={policy}
                               value={policy}
                               isAriaDisabled
-                              tooltip={t('You do not have permission to create a {{policyType}}', {
-                                policyType: policy,
-                              })}
+                              tooltipProps={{
+                                content: t(
+                                  'You do not have permission to create a {{policyType}}',
+                                  {
+                                    policyType: policy,
+                                  },
+                                ),
+                              }}
                             >
                               {t(policy)}
                             </DropdownItem>
@@ -1146,11 +1147,7 @@ const KuadrantOverviewPage: React.FC = () => {
                   </CardTitle>
                   <CardBody className="pf-u-p-10">
                     <Bullseye>
-                      <EmptyState
-                        titleText={t('Access Denied')}
-                        headingLevel="h4"
-                        icon={LockIcon}
-                      >
+                      <EmptyState titleText={t('Access Denied')} headingLevel="h4" icon={LockIcon}>
                         <EmptyStateBody>
                           <Content component="p">
                             {t('You do not have permission to view HTTPRoutes')}

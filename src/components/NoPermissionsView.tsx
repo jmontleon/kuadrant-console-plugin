@@ -12,11 +12,7 @@ const NoPermissionsView: React.FC<{
   const effectiveHeading = heading || t('Access Denied');
   return (
     <Bullseye>
-      <EmptyState
-        headingLevel="h4"
-        titleText={effectiveHeading}
-        icon={LockIcon}
-      >
+      <EmptyState headingLevel="h4" titleText={effectiveHeading} icon={LockIcon}>
         <EmptyStateBody>
           <Content component="p">{primaryMessage}</Content>
           {secondaryMessage && <Content component="p">{secondaryMessage}</Content>}
