@@ -3,6 +3,7 @@ import { EllipsisVIcon } from '@patternfly/react-icons';
 import {
   Dropdown,
   DropdownItem,
+  DropdownItemProps,
   DropdownList,
   MenuToggle,
   MenuToggleElement,
@@ -93,7 +94,7 @@ const DropdownWithKebab: React.FC<DropdownWithKebabProps> = ({ obj }) => {
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined,
+    value: DropdownItemProps['value'],
   ) => {
     setIsOpen(false);
     if (value === 'delete') {
@@ -114,9 +115,8 @@ const DropdownWithKebab: React.FC<DropdownWithKebabProps> = ({ obj }) => {
             variant="plain"
             onClick={onToggleClick}
             isExpanded={isOpen}
-          >
-            <EllipsisVIcon />
-          </MenuToggle>
+            icon={<EllipsisVIcon />}
+          />
         )}
         shouldFocusToggleOnSelect
       >

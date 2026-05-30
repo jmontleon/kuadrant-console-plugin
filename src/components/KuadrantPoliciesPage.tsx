@@ -111,8 +111,9 @@ export const AllPoliciesListPage: React.FC<{
 
   const onToggleClick = () => setIsOpen(!isOpen);
 
-  const onMenuSelect = (_event: React.MouseEvent<Element, MouseEvent>, policyType: string) => {
-    const resource = resourceGVKMapping[policyType];
+  const onMenuSelect = (_event: React.MouseEvent<Element, MouseEvent> | undefined, policyType: string | number | undefined) => {
+    if (policyType == null) return;
+    const resource = resourceGVKMapping[String(policyType)];
     const resolvedNamespace = activeNamespace === '#ALL_NS#' ? 'default' : activeNamespace;
     const targetUrl = `/k8s/ns/${resolvedNamespace}/${resource.group}~${resource.version}~${resource.kind}/~new`;
     navigate(targetUrl);
@@ -135,14 +136,13 @@ export const AllPoliciesListPage: React.FC<{
         {t(policy)}
       </DropdownItem>
     ) : (
-      <Tooltip
-        key={policy}
-        content={t('You do not have permission to create a {{policyType}}', { policyType: policy })}
-      >
-        <DropdownItem value={policy} isAriaDisabled>
-          {t(policy)}
-        </DropdownItem>
-      </Tooltip>
+      <DropdownItem value={policy} key={policy} isAriaDisabled>
+        <Tooltip
+          content={t('You do not have permission to create a {{policyType}}', { policyType: policy })}
+        >
+          <span>{t(policy)}</span>
+        </Tooltip>
+      </DropdownItem>
     );
   });
 

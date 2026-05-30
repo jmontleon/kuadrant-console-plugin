@@ -115,13 +115,13 @@ test.describe('RBAC - kebab menu (edit/delete)', () => {
 
     await openKebabForTestPolicy(page);
 
-    const editItem = page.locator('[role="menuitem"]:has-text("Edit")');
+    const editItem = page.locator('li:has-text("Edit")');
     await expect(editItem).toBeVisible();
-    expect(await editItem.getAttribute('aria-disabled')).not.toBeNull();
+    await expect(editItem).toBeDisabled();
 
-    const deleteItem = page.locator('[role="menuitem"]:has-text("Delete")');
+    const deleteItem = page.locator('li:has-text("Delete")');
     await expect(deleteItem).toBeVisible();
-    expect(await deleteItem.getAttribute('aria-disabled')).not.toBeNull();
+    await expect(deleteItem).toBeDisabled();
 
     await stopImpersonation(page);
   });
@@ -133,13 +133,13 @@ test.describe('RBAC - kebab menu (edit/delete)', () => {
 
     await openKebabForTestPolicy(page);
 
-    const editItem = page.locator('[role="menuitem"]:has-text("Edit")');
+    const editItem = page.locator('li:has-text("Edit")');
     await expect(editItem).toBeVisible();
-    expect(await editItem.getAttribute('aria-disabled')).toBeNull();
+    await expect(editItem).toBeEnabled();
 
-    const deleteItem = page.locator('[role="menuitem"]:has-text("Delete")');
+    const deleteItem = page.locator('li:has-text("Delete")');
     await expect(deleteItem).toBeVisible();
-    expect(await deleteItem.getAttribute('aria-disabled')).toBeNull();
+    await expect(deleteItem).toBeEnabled();
 
     await stopImpersonation(page);
   });
@@ -151,13 +151,13 @@ test.describe('RBAC - kebab menu (edit/delete)', () => {
 
     await openKebabForTestPolicy(page);
 
-    const editItem = page.locator('[role="menuitem"]:has-text("Edit")');
+    const editItem = page.locator('li:has-text("Edit")');
     await expect(editItem).toBeVisible();
-    expect(await editItem.getAttribute('aria-disabled')).toBeNull();
+    await expect(editItem).toBeEnabled();
 
-    const deleteItem = page.locator('[role="menuitem"]:has-text("Delete")');
+    const deleteItem = page.locator('li:has-text("Delete")');
     await expect(deleteItem).toBeVisible();
-    expect(await deleteItem.getAttribute('aria-disabled')).toBeNull();
+    await expect(deleteItem).toBeEnabled();
 
     await stopImpersonation(page);
   });
@@ -289,15 +289,15 @@ test.describe('RBAC - test-devops persona', () => {
     await createButton.click();
 
     // has create on authpolicies
-    const authItem = page.getByRole('menuitem', { name: 'AuthPolicy', exact: true });
+    const authItem = page.getByText('AuthPolicy', { exact: true });
     await expect(authItem).toBeVisible();
-    expect(await authItem.getAttribute('aria-disabled')).toBeNull();
+    await expect(authItem).toBeEnabled();
 
     // no create on dnspolicies - item should be disabled or absent
-    const dnsItem = page.getByRole('menuitem', { name: 'DNSPolicy', exact: true });
+    const dnsItem = page.getByText('DNSPolicy', { exact: true });
     const dnsVisible = await dnsItem.isVisible();
     if (dnsVisible) {
-      expect(await dnsItem.getAttribute('aria-disabled')).not.toBeNull();
+      await expect(dnsItem).toBeDisabled();
     } else {
       await expect(dnsItem).toBeHidden();
     }
@@ -375,9 +375,9 @@ test.describe('RBAC - test-admin persona', () => {
     await createButton.click();
 
     for (const policy of ['AuthPolicy', 'RateLimitPolicy', 'DNSPolicy', 'TLSPolicy']) {
-      const item = page.getByRole('menuitem', { name: policy, exact: true });
+      const item = page.getByText(policy, { exact: true });
       await expect(item).toBeVisible();
-      expect(await item.getAttribute('aria-disabled')).toBeNull();
+      await expect(item).toBeEnabled();
     }
   });
 
@@ -405,12 +405,12 @@ test.describe('RBAC - test-admin persona', () => {
     await expect(page.locator('text=Gateways - Traffic Analysis')).toBeVisible({ timeout: 15_000 });
     const createGateway = page.locator('button:has-text("Create Gateway")');
     await expect(createGateway).toBeVisible();
-    expect(await createGateway.getAttribute('aria-disabled')).toBeNull();
+    await expect(createGateway).toBeEnabled();
 
     // httproute card with enabled create
     const createRoute = page.locator('button:has-text("Create HTTPRoute")');
     await expect(createRoute).toBeVisible();
-    expect(await createRoute.getAttribute('aria-disabled')).toBeNull();
+    await expect(createRoute).toBeEnabled();
 
     // policies card visible (not access denied)
     await expect(
@@ -427,9 +427,9 @@ test.describe('RBAC - test-admin persona', () => {
     await createButton.click();
 
     for (const policy of ['AuthPolicy', 'RateLimitPolicy', 'DNSPolicy', 'TLSPolicy']) {
-      const item = page.getByRole('menuitem', { name: policy, exact: true });
+      const item = page.getByText(policy, { exact: true });
       await expect(item).toBeVisible();
-      expect(await item.getAttribute('aria-disabled')).toBeNull();
+      await expect(item).toBeEnabled();
     }
   });
 

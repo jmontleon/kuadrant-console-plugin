@@ -1,4 +1,4 @@
-import { FormGroup, Title, Button, Label, LabelGroup, Modal } from '@patternfly/react-core';
+import { FormGroup, Title, Button, Label, LabelGroup, Modal, ModalBody, ModalHeader } from '@patternfly/react-core';
 import * as React from 'react';
 import AddLimitModal from './AddLimitModal';
 import { LimitConfig } from './types';
@@ -81,16 +81,18 @@ const LimitSelect: React.FC<LimitSelectProps> = ({ limits, setLimits }) => {
         handleSave={onAddLimit}
       />
       <Modal
-        title="Validation Error"
         isOpen={isLimitNameAlertModalOpen}
         onClose={() => setIsLimitNameAlertModalOpen(false)}
         variant="small"
         aria-label="Rate Name is required error"
       >
-        <p>{t('Limit Name is required!')}</p>
-        <Button variant="primary" onClick={() => setIsLimitNameAlertModalOpen(false)}>
-          {t('OK')}
-        </Button>
+        <ModalHeader title="Validation Error" />
+        <ModalBody>
+          <p>{t('Limit Name is required!')}</p>
+          <Button variant="primary" onClick={() => setIsLimitNameAlertModalOpen(false)}>
+            {t('OK')}
+          </Button>
+        </ModalBody>
       </Modal>
     </>
   );

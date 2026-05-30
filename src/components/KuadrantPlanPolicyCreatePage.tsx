@@ -7,6 +7,7 @@ import {
   ModalVariant,
   ModalBody,
   ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 
 import { useTranslation } from 'react-i18next';
@@ -57,8 +58,8 @@ const KuadrantPlanPolicyCreatePage: React.FC = () => {
         isOpen={isErrorModalOpen}
         onClose={() => setIsErrorModalOpen(false)}
         variant={ModalVariant.medium}
-        title={t('Error creating Plan Policy')}
       >
+        <ModalHeader title={t('Error creating Plan Policy')} />
         <ModalBody>
           <b>{errorModalMsg}</b>
         </ModalBody>

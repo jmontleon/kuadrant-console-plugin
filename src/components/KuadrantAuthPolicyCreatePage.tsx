@@ -7,6 +7,7 @@ import {
   ModalVariant,
   ModalBody,
   ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 import { useTranslation } from 'react-i18next';
 import { ResourceYAMLEditor, useActiveNamespace } from '@openshift-console/dynamic-plugin-sdk';
@@ -76,8 +77,8 @@ const KuadrantAuthPolicyCreatePage: React.FC = () => {
         isOpen={isErrorModalOpen}
         onClose={() => setIsErrorModalOpen(false)}
         variant={ModalVariant.medium}
-        title={t('Error creating AuthPolicy')}
       >
+        <ModalHeader title={t('Error creating AuthPolicy')} />
         <ModalBody>
           <b>{errorModalMsg}</b>
         </ModalBody>

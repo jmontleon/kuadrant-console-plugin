@@ -7,6 +7,7 @@ import {
   ModalVariant,
   ModalBody,
   ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 
 import { useTranslation } from 'react-i18next';
@@ -52,8 +53,8 @@ const KuadrantOIDCPolicyCreatePage: React.FC = () => {
         isOpen={isErrorModalOpen}
         onClose={() => setIsErrorModalOpen(false)}
         variant={ModalVariant.medium}
-        title={t('Error creating OIDC Policy')}
       >
+        <ModalHeader title={t('Error creating OIDC Policy')} />
         <ModalBody>
           <b>{errorModalMsg}</b>
         </ModalBody>

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, AlertGroup, EmptyState, EmptyStateBody, Title } from '@patternfly/react-core';
+import { Alert, AlertGroup, EmptyState, EmptyStateBody } from '@patternfly/react-core';
 import {
   K8sResourceKind,
   ResourceLink,
@@ -152,11 +152,8 @@ const AssociatedResourceList: React.FC<AssociatedResourceListProps> = ({ resourc
       )}
       {allAssociatedResources.length === 0 && allLoaded ? (
         <EmptyState
-          titleText={
-            <Title headingLevel="h4" size="lg">
-              {t('No associated resources found')}
-            </Title>
-          }
+          titleText={t('No associated resources found')}
+          headingLevel="h4"
           icon={SearchIcon}
         >
           <EmptyStateBody>{t('No associated policies found')}</EmptyStateBody>

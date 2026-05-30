@@ -8,6 +8,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   MenuToggle,
   MenuToggleElement,
   Popover,
@@ -49,9 +50,9 @@ export const ResourceFilterToolbar: React.FC<ResourceFilterToolbarProps> = ({
 
   const handleSelect = (
     event: React.MouseEvent | React.ChangeEvent | undefined,
-    selection: string,
+    selection: SelectOptionProps['value'],
   ) => {
-    onSelect(event, selection);
+    onSelect(event, selection as string);
   };
 
   const handleDeleteLabel = (category: string, chip: string) => {
@@ -69,13 +70,13 @@ export const ResourceFilterToolbar: React.FC<ResourceFilterToolbarProps> = ({
       clearFiltersButtonText={t('Reset Filters')}
     >
       <ToolbarContent>
-        <ToolbarItem variant="label-group">
-          <ToolbarFilter
-            categoryName="Resource"
-            labels={selectedResourceTypes}
-            deleteLabel={handleDeleteLabel}
-            deleteLabelGroup={onDeleteGroup}
-          >
+        <ToolbarFilter
+          categoryName="Resource"
+          labels={selectedResourceTypes}
+          deleteLabel={handleDeleteLabel}
+          deleteLabelGroup={onDeleteGroup}
+        >
+          <ToolbarItem variant="label-group">
             <Select
               aria-label="Resource filter"
               role="menu"
@@ -105,16 +106,16 @@ export const ResourceFilterToolbar: React.FC<ResourceFilterToolbarProps> = ({
                 ))}
               </SelectList>
             </Select>
-          </ToolbarFilter>
-        </ToolbarItem>
+          </ToolbarItem>
+        </ToolbarFilter>
         {allNamespaces && allNamespaces.length > 0 && onNamespaceSelect && (
-          <ToolbarItem variant="label-group">
-            <ToolbarFilter
-              categoryName="Namespace"
-              labels={selectedNamespace ? [selectedNamespace] : []}
-              deleteLabel={() => onDeleteNamespace?.()}
-              deleteLabelGroup={() => onDeleteNamespace?.()}
-            >
+          <ToolbarFilter
+            categoryName="Namespace"
+            labels={selectedNamespace ? [selectedNamespace] : []}
+            deleteLabel={() => onDeleteNamespace?.()}
+            deleteLabelGroup={() => onDeleteNamespace?.()}
+          >
+            <ToolbarItem variant="label-group">
               <Select
                 aria-label="Namespace filter"
                 role="menu"
@@ -144,8 +145,8 @@ export const ResourceFilterToolbar: React.FC<ResourceFilterToolbarProps> = ({
                   ))}
                 </SelectList>
               </Select>
-            </ToolbarFilter>
-          </ToolbarItem>
+            </ToolbarItem>
+          </ToolbarFilter>
         )}
         {allNamespaces && allNamespaces.length > 0 && (
           <ToolbarItem>

@@ -263,9 +263,8 @@ const KuadrantOverviewPage: React.FC = () => {
             onClick={() => setIsOpen(!isOpen)}
             variant="plain"
             aria-label="Card actions"
-          >
-            <EllipsisVIcon aria-hidden="true" />
-          </MenuToggle>
+            icon={<EllipsisVIcon aria-hidden="true" />}
+          />
         )}
         isOpen={isOpen}
         onOpenChange={(isOpen: boolean) => setIsOpen(isOpen)}
@@ -475,9 +474,10 @@ const KuadrantOverviewPage: React.FC = () => {
     }
   };
 
-  const onMenuSelect = (_event: React.MouseEvent<Element, MouseEvent>, policyType: string) => {
+  const onMenuSelect = (_event: React.MouseEvent<Element, MouseEvent>, policyType: DropdownItemProps['value']) => {
+    if (!policyType) return;
     const resolvedNamespace = watchNamespace === '#ALL_NS#' ? 'default' : watchNamespace;
-    const resource = resourceGVKMapping[policyType];
+    const resource = resourceGVKMapping[policyType as string];
     const targetUrl = `/k8s/ns/${resolvedNamespace}/${resource.group}~${resource.version}~${resource.kind}/~new`;
     navigate(targetUrl);
     setIsCreateOpen(false);
@@ -896,72 +896,72 @@ const KuadrantOverviewPage: React.FC = () => {
                 {/* TODO: Loading placeholder */}
                 <CardTitle>
                   <Title headingLevel="h2">{t('Gateways')}</Title>
-                  <CardBody className="pf-u-p-10">
-                    <Flex
-                      justifyContent={{ default: 'justifyContentSpaceAround' }}
-                      alignItems={{ default: 'alignItemsCenter' }}
-                    >
-                      {/* Total Gateways */}
-                      <FlexItem>
-                        <Flex
-                          direction={{ default: 'column' }}
-                          alignItems={{ default: 'alignItemsCenter' }}
-                        >
-                          <strong style={{ fontSize: '1.3rem' }}>{gateways.length}</strong>
-                          <span>Total Gateways</span>
-                        </Flex>
-                      </FlexItem>
-
-                      {/* Healthy Gateways */}
-                      <FlexItem>
-                        <Flex
-                          direction={{ default: 'column' }}
-                          alignItems={{ default: 'alignItemsCenter' }}
-                        >
-                          <strong style={{ fontSize: '1.3rem' }}>
-                            <GreenCheckCircleIcon size="md" />{' '}
-                            <span style={{ margin: '5px' }}>{healthyCount}</span>
-                          </strong>
-                          <Tooltip
-                            content={
-                              <div>
-                                {t(
-                                  'A healthy gateway has a `true` status for the `Accepted` and `Programmed` conditions.',
-                                )}
-                              </div>
-                            }
-                          >
-                            <span>Healthy Gateways</span>
-                          </Tooltip>
-                        </Flex>
-                      </FlexItem>
-
-                      {/* Unhealthy Gateways */}
-                      <FlexItem>
-                        <Flex
-                          direction={{ default: 'column' }}
-                          alignItems={{ default: 'alignItemsCenter' }}
-                        >
-                          <strong style={{ fontSize: '1.3rem' }}>
-                            <YellowExclamationTriangleIcon size="md" />{' '}
-                            <span style={{ margin: '5px' }}>{unhealthyCount}</span>
-                          </strong>
-                          <Tooltip
-                            content={
-                              <div>
-                                {t(
-                                  'An unhealthy gateway has a `false` status for the `Accepted` and/or `Programmed` conditions.',
-                                )}
-                              </div>
-                            }
-                          >
-                            <span>Unhealthy Gateways</span>
-                          </Tooltip>
-                        </Flex>
-                      </FlexItem>
-                    </Flex>
-                  </CardBody>
                 </CardTitle>
+                <CardBody className="pf-u-p-10">
+                  <Flex
+                    justifyContent={{ default: 'justifyContentSpaceAround' }}
+                    alignItems={{ default: 'alignItemsCenter' }}
+                  >
+                    {/* Total Gateways */}
+                    <FlexItem>
+                      <Flex
+                        direction={{ default: 'column' }}
+                        alignItems={{ default: 'alignItemsCenter' }}
+                      >
+                        <strong style={{ fontSize: '1.3rem' }}>{gateways.length}</strong>
+                        <span>Total Gateways</span>
+                      </Flex>
+                    </FlexItem>
+
+                    {/* Healthy Gateways */}
+                    <FlexItem>
+                      <Flex
+                        direction={{ default: 'column' }}
+                        alignItems={{ default: 'alignItemsCenter' }}
+                      >
+                        <strong style={{ fontSize: '1.3rem' }}>
+                          <GreenCheckCircleIcon size="md" />{' '}
+                          <span style={{ margin: '5px' }}>{healthyCount}</span>
+                        </strong>
+                        <Tooltip
+                          content={
+                            <div>
+                              {t(
+                                'A healthy gateway has a `true` status for the `Accepted` and `Programmed` conditions.',
+                              )}
+                            </div>
+                          }
+                        >
+                          <span>Healthy Gateways</span>
+                        </Tooltip>
+                      </Flex>
+                    </FlexItem>
+
+                    {/* Unhealthy Gateways */}
+                    <FlexItem>
+                      <Flex
+                        direction={{ default: 'column' }}
+                        alignItems={{ default: 'alignItemsCenter' }}
+                      >
+                        <strong style={{ fontSize: '1.3rem' }}>
+                          <YellowExclamationTriangleIcon size="md" />{' '}
+                          <span style={{ margin: '5px' }}>{unhealthyCount}</span>
+                        </strong>
+                        <Tooltip
+                          content={
+                            <div>
+                              {t(
+                                'An unhealthy gateway has a `false` status for the `Accepted` and/or `Programmed` conditions.',
+                              )}
+                            </div>
+                          }
+                        >
+                          <span>Unhealthy Gateways</span>
+                        </Tooltip>
+                      </Flex>
+                    </FlexItem>
+                  </Flex>
+                </CardBody>
               </Card>
             </GridItem>
 
@@ -999,17 +999,14 @@ const KuadrantOverviewPage: React.FC = () => {
             ) : (
               <GridItem>
                 <Card>
+                  <CardTitle>
+                    <Title headingLevel="h2">{t('Gateways')}</Title>
+                  </CardTitle>
                   <CardBody className="pf-u-p-10">
-                    <CardTitle>
-                      <Title headingLevel="h2">{t('Gateways')}</Title>
-                    </CardTitle>
                     <Bullseye>
                       <EmptyState
-                        titleText={
-                          <Title headingLevel="h4" size="lg">
-                            {t('Access Denied')}
-                          </Title>
-                        }
+                        titleText={t('Access Denied')}
+                        headingLevel="h4"
                         icon={LockIcon}
                       >
                         <EmptyStateBody>
@@ -1027,17 +1024,14 @@ const KuadrantOverviewPage: React.FC = () => {
             {policyRBACNill ? (
               <GridItem lg={6}>
                 <Card>
+                  <CardTitle>
+                    <Title headingLevel="h2">{t('Policies')}</Title>
+                  </CardTitle>
                   <CardBody className="pf-u-p-10">
-                    <CardTitle>
-                      <Title headingLevel="h2">{t('Policies')}</Title>
-                    </CardTitle>
                     <Bullseye>
                       <EmptyState
-                        titleText={
-                          <Title headingLevel="h4" size="lg">
-                            {t('Access Denied')}
-                          </Title>
-                        }
+                        titleText={t('Access Denied')}
+                        headingLevel="h4"
                         icon={LockIcon}
                       >
                         <EmptyStateBody>
@@ -1079,16 +1073,16 @@ const KuadrantOverviewPage: React.FC = () => {
                               {t(policy)}
                             </DropdownItem>
                           ) : (
-                            <Tooltip
+                            <DropdownItem
                               key={policy}
-                              content={t('You do not have permission to create a {{policyType}}', {
+                              value={policy}
+                              isAriaDisabled
+                              tooltip={t('You do not have permission to create a {{policyType}}', {
                                 policyType: policy,
                               })}
                             >
-                              <DropdownItem value={policy} isAriaDisabled>
-                                {t(policy)}
-                              </DropdownItem>
-                            </Tooltip>
+                              {t(policy)}
+                            </DropdownItem>
                           );
                         })}
                       </DropdownList>
@@ -1147,17 +1141,14 @@ const KuadrantOverviewPage: React.FC = () => {
             ) : (
               <GridItem lg={6}>
                 <Card>
+                  <CardTitle>
+                    <Title headingLevel="h2">{t('HTTPRoutes')}</Title>
+                  </CardTitle>
                   <CardBody className="pf-u-p-10">
-                    <CardTitle>
-                      <Title headingLevel="h2">{t('HTTPRoutes')}</Title>
-                    </CardTitle>
                     <Bullseye>
                       <EmptyState
-                        titleText={
-                          <Title headingLevel="h4" size="lg">
-                            {t('Access Denied')}
-                          </Title>
-                        }
+                        titleText={t('Access Denied')}
+                        headingLevel="h4"
                         icon={LockIcon}
                       >
                         <EmptyStateBody>

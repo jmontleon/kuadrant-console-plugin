@@ -7,6 +7,7 @@ import {
   ModalVariant,
   ModalBody,
   ModalFooter,
+  ModalHeader,
 } from '@patternfly/react-core';
 
 import { useTranslation } from 'react-i18next';
@@ -64,8 +65,8 @@ const KuadrantTokenRateLimitPolicyCreatePage: React.FC = () => {
         isOpen={isErrorModalOpen}
         onClose={() => setIsErrorModalOpen(false)}
         variant={ModalVariant.medium}
-        title={t('Error creating Token Rate Limit Policy')}
       >
+        <ModalHeader title={t('Error creating Token Rate Limit Policy')} />
         <ModalBody>
           <b>{errorModalMsg}</b>
         </ModalBody>

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Title, Bullseye, EmptyState, EmptyStateBody, Content } from '@patternfly/react-core';
+import { Bullseye, EmptyState, EmptyStateBody, Content } from '@patternfly/react-core';
 import { useTranslation } from 'react-i18next';
 import { LockIcon } from '@patternfly/react-icons';
 
@@ -13,11 +13,8 @@ const NoPermissionsView: React.FC<{
   return (
     <Bullseye>
       <EmptyState
-        titleText={
-          <Title headingLevel="h4" size="lg">
-            {effectiveHeading}
-          </Title>
-        }
+        headingLevel="h4"
+        titleText={effectiveHeading}
         icon={LockIcon}
       >
         <EmptyStateBody>

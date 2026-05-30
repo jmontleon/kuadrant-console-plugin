@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom-v5-compat';
 import {
   PageSection,
-  Title,
   Content,
   ContentVariants,
   EmptyState,
@@ -219,11 +218,8 @@ const APIProductPoliciesTab: React.FC = () => {
     return (
       <PageSection hasBodyWrapper={false}>
         <EmptyState
-          titleText={
-            <Title headingLevel="h4" size="lg">
-              {t('No target HTTPRoute configured')}
-            </Title>
-          }
+          headingLevel="h4"
+          titleText={t('No target HTTPRoute configured')}
           icon={SearchIcon}
         >
           <EmptyStateBody>
@@ -272,11 +268,8 @@ const APIProductPoliciesTab: React.FC = () => {
       )}
       {discoveredPolicies.length === 0 && allPoliciesLoaded ? (
         <EmptyState
-          titleText={
-            <Title headingLevel="h4" size="lg">
-              {t('No policies found')}
-            </Title>
-          }
+          headingLevel="h4"
+          titleText={t('No policies found')}
           icon={SearchIcon}
         >
           <EmptyStateBody>

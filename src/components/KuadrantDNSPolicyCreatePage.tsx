@@ -370,7 +370,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
               toggleText={t('LoadBalancing')}
               className="pf-u-mb-0"
               isExpanded={loadBalancingExpanded}
-              onToggle={() => setLoadBalancingExpanded(!loadBalancingExpanded)}
+              onToggle={(_event, isExpanded) => setLoadBalancingExpanded(isExpanded)}
             >
               <LoadBalancingField
                 loadBalancing={loadBalancing}
@@ -382,7 +382,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
               toggleText={t('Health Check')}
               className="pf-u-mt-0"
               isExpanded={healthExpanded}
-              onToggle={() => setHealthExpanded(!healthExpanded)}
+              onToggle={(_event, isExpanded) => setHealthExpanded(isExpanded)}
             >
               <HealthCheckField healthCheck={healthCheck} onChange={setHealthCheck} />
             </ExpandableSection>

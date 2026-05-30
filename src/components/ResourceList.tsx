@@ -7,7 +7,6 @@ import {
   Pagination,
   EmptyState,
   EmptyStateBody,
-  Title,
   ToolbarItem,
   ToolbarGroup,
   Select,
@@ -16,6 +15,8 @@ import {
   TextInput,
   MenuToggleElement,
   SelectOption,
+  SelectList,
+  InputGroupItem,
   Toolbar,
   ToolbarContent,
 } from '@patternfly/react-core';
@@ -138,9 +139,9 @@ const ResourceList: React.FC<ResourceListProps> = ({
 
   const onFilterSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    selection: string,
+    selection: string | number | undefined,
   ) => {
-    setFilterSelected(selection);
+    setFilterSelected(selection as string);
     setIsOpen(false);
   };
 
@@ -198,7 +199,7 @@ const ResourceList: React.FC<ResourceListProps> = ({
     {
       title: '', // No title for the kebab column
       id: 'kebab',
-      props: { className: 'pf-v5-c-table__action' },
+      props: { className: 'pf-v6-c-table__action' },
     },
   ];
 
@@ -353,26 +354,31 @@ const ResourceList: React.FC<ResourceListProps> = ({
                     onSelect={onFilterSelect}
                     onOpenChange={setIsOpen}
                     isOpen={isOpen}
+                    popperProps={{ appendTo: 'inline' }}
                   >
-                    {['Name', 'Namespace', 'Type'].map((option, index) => (
-                      <SelectOption key={index} value={option}>
-                        {option}
-                      </SelectOption>
-                    ))}
+                    <SelectList>
+                      {['Name', 'Namespace', 'Type'].map((option, index) => (
+                        <SelectOption key={index} value={option}>
+                          {option}
+                        </SelectOption>
+                      ))}
+                    </SelectList>
                   </Select>
                 </ToolbarItem>
 
                 <ToolbarItem>
-                  <InputGroup className="pf-v5-c-input-group co-filter-group">
-                    <TextInput
-                      type="text"
-                      placeholder={t('Search by {{filterValue}}...', {
-                        filterValue: filterSelected.toLowerCase(),
-                      })}
-                      onChange={(_event, value) => handleFilterChange(value)}
-                      className="pf-v5-c-form-control co-text-filter-with-icon"
-                      aria-label="Resource search"
-                    />
+                  <InputGroup className="pf-v6-c-input-group co-filter-group">
+                    <InputGroupItem isFill>
+                      <TextInput
+                        type="text"
+                        placeholder={t('Search by {{filterValue}}...', {
+                          filterValue: filterSelected.toLowerCase(),
+                        })}
+                        onChange={(_event, value) => handleFilterChange(value)}
+                        className="pf-v6-c-form-control co-text-filter-with-icon"
+                        aria-label="Resource search"
+                      />
+                    </InputGroupItem>
                   </InputGroup>
                 </ToolbarItem>
               </ToolbarGroup>
@@ -380,11 +386,8 @@ const ResourceList: React.FC<ResourceListProps> = ({
           </Toolbar>
           {paginatedData.length === 0 && allLoaded ? (
             <EmptyState
-              titleText={
-                <Title headingLevel="h4" size="lg">
-                  {t('No')} {emptyResourceName} {t('found')}
-                </Title>
-              }
+              headingLevel="h4"
+              titleText={`${t('No')} ${emptyResourceName} ${t('found')}`}
               icon={SearchIcon}
             >
               <EmptyStateBody>
