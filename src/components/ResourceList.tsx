@@ -6,14 +6,14 @@ import {
   AlertGroup,
   Pagination,
   EmptyState,
-  EmptyStateIcon,
   EmptyStateBody,
-  Title,
   ToolbarItem,
   ToolbarGroup,
   Select,
+  SelectList,
   MenuToggle,
   InputGroup,
+  InputGroupItem,
   TextInput,
   MenuToggleElement,
   SelectOption,
@@ -145,9 +145,9 @@ const ResourceList: React.FC<ResourceListProps> = ({
 
   const onFilterSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    selection: string,
+    selection: string | number | undefined,
   ) => {
-    setFilterSelected(selection);
+    setFilterSelected(String(selection));
     setIsOpen(false);
   };
 
@@ -201,7 +201,7 @@ const ResourceList: React.FC<ResourceListProps> = ({
     {
       title: '', // No title for the kebab column
       id: 'kebab',
-      props: { className: 'pf-v5-c-table__action' },
+      props: { className: 'pf-v6-c-table__action' },
     },
   ];
 
@@ -292,7 +292,7 @@ const ResourceList: React.FC<ResourceListProps> = ({
                     key={column.id}
                     id={column.id}
                     activeColumnIDs={activeColumnIDs}
-                    className="pf-v5-c-table__action"
+                    className="pf-v6-c-table__action"
                   >
                     <DropdownWithKebab obj={obj} />
                   </TableData>
@@ -331,36 +331,36 @@ const ResourceList: React.FC<ResourceListProps> = ({
                     onOpenChange={setIsOpen}
                     isOpen={isOpen}
                   >
-                    {['Name', 'Namespace', 'Type'].map((option, index) => (
-                      <SelectOption key={index} value={option}>
-                        {option}
-                      </SelectOption>
-                    ))}
+                    <SelectList>
+                      {['Name', 'Namespace', 'Type'].map((option, index) => (
+                        <SelectOption key={index} value={option}>
+                          {option}
+                        </SelectOption>
+                      ))}
+                    </SelectList>
                   </Select>
                 </ToolbarItem>
 
                 <ToolbarItem>
-                  <InputGroup className="pf-v5-c-input-group co-filter-group">
-                    <TextInput
-                      type="text"
-                      placeholder={t('Search by {{filterValue}}...', {
-                        filterValue: filterSelected.toLowerCase(),
-                      })}
-                      onChange={(_event, value) => handleFilterChange(value)}
-                      className="pf-v5-c-form-control co-text-filter-with-icon"
-                      aria-label="Resource search"
-                    />
+                  <InputGroup className="pf-v6-c-input-group co-filter-group">
+                    <InputGroupItem isFill>
+                      <TextInput
+                        type="text"
+                        placeholder={t('Search by {{filterValue}}...', {
+                          filterValue: filterSelected.toLowerCase(),
+                        })}
+                        onChange={(_event, value) => handleFilterChange(value)}
+                        className="pf-v6-c-form-control co-text-filter-with-icon"
+                        aria-label="Resource search"
+                      />
+                    </InputGroupItem>
                   </InputGroup>
                 </ToolbarItem>
               </ToolbarGroup>
             </ToolbarContent>
           </Toolbar>
           {paginatedData.length === 0 && allLoaded ? (
-            <EmptyState>
-              <EmptyStateIcon icon={SearchIcon} />
-              <Title headingLevel="h4" size="lg">
-                {t('No')} {emtpyResourceName} {t('found')}
-              </Title>
+            <EmptyState icon={SearchIcon} headingLevel="h4" titleText={`${t('No')} ${emtpyResourceName} ${t('found')}`}>
               <EmptyStateBody>
                 {t('There are no')} {emtpyResourceName} {t('to display - please create some.')}
               </EmptyStateBody>

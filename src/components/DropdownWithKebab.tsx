@@ -111,9 +111,8 @@ const DropdownWithKebab: React.FC<DropdownWithKebabProps> = ({ obj }) => {
             variant="plain"
             onClick={onToggleClick}
             isExpanded={isOpen}
-          >
-            <EllipsisVIcon />
-          </MenuToggle>
+            icon={<EllipsisVIcon />}
+          />
         )}
         shouldFocusToggleOnSelect
       >

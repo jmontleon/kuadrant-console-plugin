@@ -293,7 +293,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
           {create ? t('Create DNS Policy') : t('Edit DNS Policy')}
         </title>
       </Helmet>
-      <PageSection variant="light" className="pf-m-no-padding">
+      <PageSection variant="default" className="pf-m-no-padding">
         <div className="co-m-nav-title">
           <Title headingLevel="h1">{create ? t('Create DNS Policy') : t('Edit DNS Policy')}</Title>
           <p className="help-block co-m-pane__heading-help-text">
@@ -329,7 +329,7 @@ const KuadrantDNSPolicyCreatePage: React.FC = () => {
         </FormGroup>
       </PageSection>
       {createView === 'form' ? (
-        <PageSection variant="light">
+        <PageSection variant="default">
           <Form className="co-m-pane__form">
             <FormGroup label={t('Policy Name')} isRequired fieldId="policy-name">
               <TextInput

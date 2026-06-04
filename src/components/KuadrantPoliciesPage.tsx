@@ -261,7 +261,7 @@ const KuadrantPoliciesPage: React.FC = () => {
     {
       title: '', // No title for the kebab menu column
       id: 'kebab',
-      props: { className: 'pf-v5-c-table__action' },
+      props: { className: 'pf-v6-c-table__action' },
     },
   ];
 

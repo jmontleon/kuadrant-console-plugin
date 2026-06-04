@@ -3,6 +3,8 @@ import {
   FormSelect,
   FormSelectOption,
   Modal,
+  ModalBody,
+  ModalHeader,
   TextInput,
   Wizard,
   WizardStep,
@@ -91,23 +93,26 @@ const AddLimitModal: React.FC<{
 }> = ({ isOpen, onClose, newLimit, setNewLimit, rateName, setRateName, handleSave }) => {
   const { t } = useTranslation('plugin__kuadrant-console-plugin');
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title={t('Add Limit')} width="50%">
-      <div className="kuadrant-modal-dynamic-height">
-        <Wizard height={400} onSave={handleSave} onClose={onClose}>
-          <WizardStep
-            name={t('Define Rate Limit')}
-            id="define-rate-limit"
-            footer={{ nextButtonText: t('Add Limit'), isBackHidden: true }}
-          >
-            <LimitConfigForm
-              newLimit={newLimit}
-              setNewLimit={setNewLimit}
-              rateName={rateName}
-              setRateName={setRateName}
-            />
-          </WizardStep>
-        </Wizard>
-      </div>
+    <Modal isOpen={isOpen} onClose={onClose} width="50%">
+      <ModalHeader title={t('Add Limit')} />
+      <ModalBody>
+        <div className="kuadrant-modal-dynamic-height">
+          <Wizard height={400} onSave={handleSave} onClose={onClose}>
+            <WizardStep
+              name={t('Define Rate Limit')}
+              id="define-rate-limit"
+              footer={{ nextButtonText: t('Add Limit'), isBackHidden: true }}
+            >
+              <LimitConfigForm
+                newLimit={newLimit}
+                setNewLimit={setNewLimit}
+                rateName={rateName}
+                setRateName={setRateName}
+              />
+            </WizardStep>
+          </Wizard>
+        </div>
+      </ModalBody>
     </Modal>
   );
 };

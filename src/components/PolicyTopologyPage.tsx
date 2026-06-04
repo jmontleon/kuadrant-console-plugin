@@ -7,12 +7,10 @@ import {
   Card,
   CardTitle,
   CardBody,
-  TextContent,
-  Text,
+  Content,
   Toolbar,
   ToolbarContent,
   ToolbarFilter,
-  ToolbarItem,
   Badge,
   Select,
   SelectList,
@@ -444,14 +442,15 @@ const PolicyTopologyPage: React.FC = () => {
   const { t } = useTranslation('plugin__kuadrant-console-plugin');
 
   const onResourceSelect = (
-    _event: React.MouseEvent | React.ChangeEvent | undefined,
-    selection: string,
+    _event: React.MouseEvent<Element, MouseEvent> | undefined,
+    selection: string | number | undefined,
   ) => {
+    const value = String(selection);
     // Toggle selection: remove if already selected, add if not
-    if (selectedResourceTypes.includes(selection)) {
-      setSelectedResourceTypes(selectedResourceTypes.filter((r) => r !== selection));
+    if (selectedResourceTypes.includes(value)) {
+      setSelectedResourceTypes(selectedResourceTypes.filter((r) => r !== value));
     } else {
-      setSelectedResourceTypes([...selectedResourceTypes, selection]);
+      setSelectedResourceTypes([...selectedResourceTypes, value]);
     }
   };
 
@@ -664,20 +663,18 @@ const PolicyTopologyPage: React.FC = () => {
         <title>{t('Policy Topology')}</title>
       </Helmet>
       <Page>
-        <PageSection variant="light">
+        <PageSection variant="default">
           <Title headingLevel="h1">{t('Policy Topology')}</Title>
         </PageSection>
         <PageSection className="policy-topology-section">
           <Card>
             <CardTitle>{t('Topology View')}</CardTitle>
             <CardBody>
-              <TextContent>
-                <Text component="p" className="pf-u-mb-md">
-                  {t(
-                    'This view visualizes the relationships and interactions between different resources within your cluster related to Kuadrant, allowing you to explore connections between Gateways, HTTPRoutes and Kuadrant Policies.',
-                  )}
-                </Text>
-              </TextContent>
+              <Content component="p" className="pf-u-mb-md">
+                {t(
+                  'This view visualizes the relationships and interactions between different resources within your cluster related to Kuadrant, allowing you to explore connections between Gateways, HTTPRoutes and Kuadrant Policies.',
+                )}
+              </Content>
               <Toolbar
                 id="resource-filter-toolbar"
                 className="pf-m-toggle-group-container"
@@ -686,48 +683,46 @@ const PolicyTopologyPage: React.FC = () => {
                 clearFiltersButtonText={t('Reset Filters')}
               >
                 <ToolbarContent>
-                  <ToolbarItem variant="chip-group">
-                    <ToolbarFilter
-                      categoryName="Resource"
-                      chips={selectedResourceTypes}
-                      deleteChip={onDeleteResourceFilter}
-                      deleteChipGroup={onDeleteResourceGroup}
+                  <ToolbarFilter
+                    categoryName="Resource"
+                    labels={selectedResourceTypes}
+                    deleteLabel={onDeleteResourceFilter}
+                    deleteLabelGroup={onDeleteResourceGroup}
+                  >
+                    <Select
+                      aria-label="Resource filter"
+                      role="menu"
+                      isOpen={isResourceFilterOpen}
+                      onOpenChange={(isOpen) => setIsResourceFilterOpen(isOpen)}
+                      onSelect={onResourceSelect}
+                      selected={selectedResourceTypes}
+                      toggle={(toggleRef) => (
+                        <MenuToggle
+                          ref={toggleRef}
+                          onClick={() => setIsResourceFilterOpen(!isResourceFilterOpen)}
+                          isExpanded={isResourceFilterOpen}
+                        >
+                          Resource{' '}
+                          {selectedResourceTypes.length > 0 && (
+                            <Badge isRead>{selectedResourceTypes.length}</Badge>
+                          )}
+                        </MenuToggle>
+                      )}
                     >
-                      <Select
-                        aria-label="Resource filter"
-                        role="menu"
-                        isOpen={isResourceFilterOpen}
-                        onOpenChange={(isOpen) => setIsResourceFilterOpen(isOpen)}
-                        onSelect={onResourceSelect}
-                        selected={selectedResourceTypes}
-                        toggle={(toggleRef) => (
-                          <MenuToggle
-                            ref={toggleRef}
-                            onClick={() => setIsResourceFilterOpen(!isResourceFilterOpen)}
-                            isExpanded={isResourceFilterOpen}
+                      <SelectList>
+                        {allResourceTypes.map((type) => (
+                          <SelectOption
+                            key={type}
+                            value={type}
+                            hasCheckbox
+                            isSelected={selectedResourceTypes.includes(type)}
                           >
-                            Resource{' '}
-                            {selectedResourceTypes.length > 0 && (
-                              <Badge isRead>{selectedResourceTypes.length}</Badge>
-                            )}
-                          </MenuToggle>
-                        )}
-                      >
-                        <SelectList>
-                          {allResourceTypes.map((type) => (
-                            <SelectOption
-                              key={type}
-                              value={type}
-                              hasCheckbox
-                              isSelected={selectedResourceTypes.includes(type)}
-                            >
-                              {type}
-                            </SelectOption>
-                          ))}
-                        </SelectList>
-                      </Select>
-                    </ToolbarFilter>
-                  </ToolbarItem>
+                            {type}
+                          </SelectOption>
+                        ))}
+                      </SelectList>
+                    </Select>
+                  </ToolbarFilter>
                 </ToolbarContent>
               </Toolbar>
               {!loaded ? (

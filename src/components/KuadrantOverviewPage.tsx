@@ -13,8 +13,8 @@ import {
   CardHeader,
   Flex,
   FlexItem,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Stack,
   StackItem,
   Divider,
@@ -25,7 +25,6 @@ import {
   Button,
   Bullseye,
   EmptyState,
-  EmptyStateIcon,
   EmptyStateBody,
   Label,
   Popover,
@@ -180,9 +179,8 @@ const KuadrantOverviewPage: React.FC = () => {
             onClick={() => setIsOpen(!isOpen)}
             variant="plain"
             aria-label="Card actions"
-          >
-            <EllipsisVIcon aria-hidden="true" />
-          </MenuToggle>
+            icon={<EllipsisVIcon aria-hidden="true" />}
+          />
         )}
         isOpen={isOpen}
         onOpenChange={(isOpen: boolean) => setIsOpen(isOpen)}
@@ -212,7 +210,7 @@ const KuadrantOverviewPage: React.FC = () => {
     {
       title: '',
       id: 'kebab',
-      props: { className: 'pf-v5-c-table__action' },
+      props: { className: 'pf-v6-c-table__action' },
     },
   ];
 
@@ -260,7 +258,7 @@ const KuadrantOverviewPage: React.FC = () => {
     {
       title: '',
       id: 'kebab',
-      props: { className: 'pf-v5-c-table__action' },
+      props: { className: 'pf-v6-c-table__action' },
     },
   ];
 
@@ -416,9 +414,9 @@ const KuadrantOverviewPage: React.FC = () => {
         headerContent={`Error Code`}
         bodyContent={
           <>
-            <Text component={TextVariants.p}>
+            <Content component={ContentVariants.p}>
               {t('Displays the distribution of error codes for request failures.')}
-            </Text>
+            </Content>
             <div className="popover-codes">
               {distribution.map(([code, dist]) => {
                 lastCode = code;
@@ -565,24 +563,24 @@ const KuadrantOverviewPage: React.FC = () => {
                         <Title headingLevel="h4" className="kuadrant-dashboard-learning">
                           <GlobeIcon /> {t('Learning Resources')}
                         </Title>
-                        <Text component={TextVariants.small}>
+                        <Content component={ContentVariants.small}>
                           {t(
                             'Learn how to create, import and use Kuadrant policies on OpenShift with step-by-step instructions and tasks.',
                           )}
-                        </Text>
+                        </Content>
                         <Stack hasGutter className="pf-u-mt-sm">
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={EXTERNAL_LINKS.documentation}
                               className="kuadrant-dashboard-resource-link"
                               target="_blank"
                             >
                               {t('View Documentation')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={EXTERNAL_LINKS.secureConnectProtect}
                               className="kuadrant-dashboard-resource-link"
@@ -590,7 +588,7 @@ const KuadrantOverviewPage: React.FC = () => {
                             >
                               {t('Configuring and deploying Gateway policies with Kuadrant')}{' '}
                               <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                         </Stack>
                       </FlexItem>
@@ -599,21 +597,21 @@ const KuadrantOverviewPage: React.FC = () => {
                         <Title headingLevel="h4" className="kuadrant-dashboard-feature-highlights">
                           <OptimizeIcon /> {t('Feature Highlights')}
                         </Title>
-                        <Text component={TextVariants.small}>
+                        <Content component={ContentVariants.small}>
                           {t(
                             'Read about the latest information and key features in the Kuadrant highlights.',
                           )}
-                        </Text>
+                        </Content>
                         <Stack hasGutter className="pf-u-mt-md">
                           <StackItem>
-                            <Text
+                            <Content
                               target="_blank"
                               component="a"
                               href={EXTERNAL_LINKS.releaseNotes}
                               className="kuadrant-dashboard-resource-link"
                             >
                               {t('Kuadrant')} {t('Release Notes')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                         </Stack>
                       </FlexItem>
@@ -622,30 +620,30 @@ const KuadrantOverviewPage: React.FC = () => {
                         <Title headingLevel="h4" className="kuadrant-dashboard-enhance">
                           <ReplicatorIcon /> {t('Enhance Your Work')}
                         </Title>
-                        <Text component={TextVariants.small}>
+                        <Content component={ContentVariants.small}>
                           {t(
                             'Ease operational complexity with API management and App Connectivity by using additional Operators and tools.',
                           )}
-                        </Text>
+                        </Content>
                         <Stack hasGutter className="pf-u-mt-md">
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={INTERNAL_LINKS.observabilitySetup}
                               className="kuadrant-dashboard-resource-link"
                               target="_blank"
                             >
                               Observability for {t('Kuadrant')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                           <StackItem>
-                            <Text
+                            <Content
                               component="a"
                               href={INTERNAL_LINKS.certManagerOperator(activeNamespace)}
                               className="kuadrant-dashboard-resource-link"
                             >
                               {t('cert-manager Operator')} <ExternalLinkAltIcon />
-                            </Text>
+                            </Content>
                           </StackItem>
                         </Stack>
                       </FlexItem>
@@ -655,83 +653,83 @@ const KuadrantOverviewPage: React.FC = () => {
               </Card>
             )}
 
-            <Flex className="pf-v5-u-mt-xl">
+            <Flex className="pf-v6-u-mt-xl">
               <FlexItem flex={{ default: 'flex_1' }}>
                 <Card>
                   {/* TODO: Loading placeholder */}
                   <CardTitle>
                     <Title headingLevel="h2">{t('Gateways')}</Title>
-                    <CardBody className="pf-u-p-10">
-                      <Flex
-                        justifyContent={{ default: 'justifyContentSpaceAround' }}
-                        alignItems={{ default: 'alignItemsCenter' }}
-                      >
-                        {/* Total Gateways */}
-                        <FlexItem>
-                          <Flex
-                            direction={{ default: 'column' }}
-                            alignItems={{ default: 'alignItemsCenter' }}
-                          >
-                            <strong style={{ fontSize: '1.3rem' }}>{gateways.length}</strong>
-                            <span>Total Gateways</span>
-                          </Flex>
-                        </FlexItem>
-
-                        {/* Healthy Gateways */}
-                        <FlexItem>
-                          <Flex
-                            direction={{ default: 'column' }}
-                            alignItems={{ default: 'alignItemsCenter' }}
-                          >
-                            <strong style={{ fontSize: '1.3rem' }}>
-                              <GreenCheckCircleIcon size="md" />{' '}
-                              <span style={{ margin: '5px' }}>{healthyCount}</span>
-                            </strong>
-                            <Tooltip
-                              content={
-                                <div>
-                                  {t(
-                                    'A healthy gateway has a `true` status for the `Accepted` and `Programmed` conditions.',
-                                  )}
-                                </div>
-                              }
-                            >
-                              <span>Healthy Gateways</span>
-                            </Tooltip>
-                          </Flex>
-                        </FlexItem>
-
-                        {/* Unhealthy Gateways */}
-                        <FlexItem>
-                          <Flex
-                            direction={{ default: 'column' }}
-                            alignItems={{ default: 'alignItemsCenter' }}
-                          >
-                            <strong style={{ fontSize: '1.3rem' }}>
-                              <YellowExclamationTriangleIcon size="md" />{' '}
-                              <span style={{ margin: '5px' }}>{unhealthyCount}</span>
-                            </strong>
-                            <Tooltip
-                              content={
-                                <div>
-                                  {t(
-                                    'An unhealthy gateway has a `false` status for the `Accepted` and/or `Programmed` conditions.',
-                                  )}
-                                </div>
-                              }
-                            >
-                              <span>Unhealthy Gateways</span>
-                            </Tooltip>
-                          </Flex>
-                        </FlexItem>
-                      </Flex>
-                    </CardBody>
                   </CardTitle>
+                  <CardBody className="pf-u-p-10">
+                    <Flex
+                      justifyContent={{ default: 'justifyContentSpaceAround' }}
+                      alignItems={{ default: 'alignItemsCenter' }}
+                    >
+                      {/* Total Gateways */}
+                      <FlexItem>
+                        <Flex
+                          direction={{ default: 'column' }}
+                          alignItems={{ default: 'alignItemsCenter' }}
+                        >
+                          <strong style={{ fontSize: '1.3rem' }}>{gateways.length}</strong>
+                          <span>Total Gateways</span>
+                        </Flex>
+                      </FlexItem>
+
+                      {/* Healthy Gateways */}
+                      <FlexItem>
+                        <Flex
+                          direction={{ default: 'column' }}
+                          alignItems={{ default: 'alignItemsCenter' }}
+                        >
+                          <strong style={{ fontSize: '1.3rem' }}>
+                            <GreenCheckCircleIcon size="md" />{' '}
+                            <span style={{ margin: '5px' }}>{healthyCount}</span>
+                          </strong>
+                          <Tooltip
+                            content={
+                              <div>
+                                {t(
+                                  'A healthy gateway has a `true` status for the `Accepted` and `Programmed` conditions.',
+                                )}
+                              </div>
+                            }
+                          >
+                            <span>Healthy Gateways</span>
+                          </Tooltip>
+                        </Flex>
+                      </FlexItem>
+
+                      {/* Unhealthy Gateways */}
+                      <FlexItem>
+                        <Flex
+                          direction={{ default: 'column' }}
+                          alignItems={{ default: 'alignItemsCenter' }}
+                        >
+                          <strong style={{ fontSize: '1.3rem' }}>
+                            <YellowExclamationTriangleIcon size="md" />{' '}
+                            <span style={{ margin: '5px' }}>{unhealthyCount}</span>
+                          </strong>
+                          <Tooltip
+                            content={
+                              <div>
+                                {t(
+                                  'An unhealthy gateway has a `false` status for the `Accepted` and/or `Programmed` conditions.',
+                                )}
+                              </div>
+                            }
+                          >
+                            <span>Unhealthy Gateways</span>
+                          </Tooltip>
+                        </Flex>
+                      </FlexItem>
+                    </Flex>
+                  </CardBody>
                 </Card>
               </FlexItem>
             </Flex>
 
-            <Flex className="pf-v5-u-mt-xl">
+            <Flex className="pf-v6-u-mt-xl">
               {resourceRBAC['Gateway']?.list ? (
                 <FlexItem flex={{ default: 'flex_1' }}>
                   <Card>
@@ -740,7 +738,7 @@ const KuadrantOverviewPage: React.FC = () => {
                       {resourceRBAC['Gateway']?.create ? (
                         <Button
                           onClick={() => handleCreateResource('Gateway')}
-                          className="kuadrant-overview-create-button pf-v5-u-mt-md pf-v5-u-mr-md"
+                          className="kuadrant-overview-create-button pf-v6-u-mt-md pf-v6-u-mr-md"
                         >
                           {t(`Create Gateway`)}
                         </Button>
@@ -769,20 +767,16 @@ const KuadrantOverviewPage: React.FC = () => {
               ) : (
                 <FlexItem flex={{ default: 'flex_1' }}>
                   <Card>
+                    <CardTitle>
+                      <Title headingLevel="h2">{t('Gateways')}</Title>
+                    </CardTitle>
                     <CardBody className="pf-u-p-10">
-                      <CardTitle>
-                        <Title headingLevel="h2">{t('Gateways')}</Title>
-                      </CardTitle>
                       <Bullseye>
-                        <EmptyState>
-                          <EmptyStateIcon icon={LockIcon} />
-                          <Title headingLevel="h4" size="lg">
-                            {t('Access Denied')}
-                          </Title>
+                        <EmptyState icon={LockIcon} headingLevel="h4" titleText={t('Access Denied')}>
                           <EmptyStateBody>
-                            <Text component="p">
+                            <Content component="p">
                               {t('You do not have permission to view Gateways')}
-                            </Text>
+                            </Content>
                           </EmptyStateBody>
                         </EmptyState>
                       </Bullseye>
@@ -792,24 +786,20 @@ const KuadrantOverviewPage: React.FC = () => {
               )}
             </Flex>
 
-            <Flex className="pf-v5-u-mt-xl">
+            <Flex className="pf-v6-u-mt-xl">
               {policyRBACNill ? (
                 <FlexItem flex={{ default: 'flex_1' }}>
                   <Card>
+                    <CardTitle>
+                      <Title headingLevel="h2">{t('Policies')}</Title>
+                    </CardTitle>
                     <CardBody className="pf-u-p-10">
-                      <CardTitle>
-                        <Title headingLevel="h2">{t('Policies')}</Title>
-                      </CardTitle>
                       <Bullseye>
-                        <EmptyState>
-                          <EmptyStateIcon icon={LockIcon} />
-                          <Title headingLevel="h4" size="lg">
-                            {t('Access Denied')}
-                          </Title>
+                        <EmptyState icon={LockIcon} headingLevel="h4" titleText={t('Access Denied')}>
                           <EmptyStateBody>
-                            <Text component="p">
+                            <Content component="p">
                               {t('You do not have permission to view Policies')}
-                            </Text>
+                            </Content>
                           </EmptyStateBody>
                         </EmptyState>
                       </Bullseye>
@@ -831,7 +821,7 @@ const KuadrantOverviewPage: React.FC = () => {
                             onClick={onToggleClick}
                             isExpanded={isCreateOpen}
                             variant="primary"
-                            className="kuadrant-overview-create-button pf-v5-u-mt-md pf-v5-u-mr-md"
+                            className="kuadrant-overview-create-button pf-v6-u-mt-md pf-v6-u-mr-md"
                           >
                             {t('Create Policy')}
                           </MenuToggle>
@@ -883,7 +873,7 @@ const KuadrantOverviewPage: React.FC = () => {
                       {resourceRBAC['HTTPRoute']?.create ? (
                         <Button
                           onClick={() => handleCreateResource('HTTPRoute')}
-                          className="kuadrant-overview-create-button pf-v5-u-mt-md pf-v5-u-mr-md"
+                          className="kuadrant-overview-create-button pf-v6-u-mt-md pf-v6-u-mr-md"
                         >
                           {t(`Create HTTPRoute`)}
                         </Button>
@@ -911,20 +901,16 @@ const KuadrantOverviewPage: React.FC = () => {
               ) : (
                 <FlexItem flex={{ default: 'flex_1' }}>
                   <Card>
+                    <CardTitle>
+                      <Title headingLevel="h2">{t('HTTPRoutes')}</Title>
+                    </CardTitle>
                     <CardBody className="pf-u-p-10">
-                      <CardTitle>
-                        <Title headingLevel="h2">{t('HTTPRoutes')}</Title>
-                      </CardTitle>
                       <Bullseye>
-                        <EmptyState>
-                          <EmptyStateIcon icon={LockIcon} />
-                          <Title headingLevel="h4" size="lg">
-                            {t('Access Denied')}
-                          </Title>
+                        <EmptyState icon={LockIcon} headingLevel="h4" titleText={t('Access Denied')}>
                           <EmptyStateBody>
-                            <Text component="p">
+                            <Content component="p">
                               {t('You do not have permission to view HTTPRoutes')}
-                            </Text>
+                            </Content>
                           </EmptyStateBody>
                         </EmptyState>
                       </Bullseye>
