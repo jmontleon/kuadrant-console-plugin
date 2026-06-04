@@ -827,7 +827,7 @@ const KuadrantOverviewPage: React.FC = () => {
                           </MenuToggle>
                         )}
                       >
-                        <DropdownList class="kuadrant-overview-create-list pf-u-p-0">
+                        <DropdownList className="kuadrant-overview-create-list pf-u-p-0">
                           {policies.map((policy) => {
                             const canCreate = resourceRBAC[policy]?.create;
                             return canCreate ? (
